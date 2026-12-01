@@ -1,0 +1,14 @@
+{
+  "profiles": {
+    "SARA (VulnerableApi)": {
+      "commandName": "Project",
+      "commandLineArgs": "samples\\VulnerableApi --format console",
+      "workingDirectory": "..\\.."
+    },
+    "SARA (SafeApi)": {
+      "commandName": "Project",
+      "commandLineArgs": "samples\\SafeApi --format console",
+      "workingDirectory": "..\\.."
+    }
+  }
+}

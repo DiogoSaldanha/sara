@@ -1,0 +1,65 @@
+SARA — Static Analysis for REST APIs
+Validation harness (tree-sitter C#) — findings report
+================================================================
+Total: 16   High: 12   Medium: 4   Low: 0
+By rule: SARA-R2=4  SARA-R3=5  SARA-R1=2  SARA-R5=1  SARA-R4=3  SARA-R6=1
+Metrics (file,rule): TP=9 FP=0 FN=0 TN=45  precision=1.0 recall=1.0 F1=1.0
+================================================================
+
+VulnerableApi/Controllers/AuthController.cs
+  [High  ] SARA-R2 (CWE-798 | API8:2023-Security Misconfiguration)  line 12:26  [syntactic]
+           Hardcoded secret in source code
+           > JwtSigningSecret = "9f8c2b1a-super-secret-signing-key-2024"
+  [High  ] SARA-R2 (CWE-798 | API8:2023-Security Misconfiguration)  line 13:29  [syntactic]
+           Hardcoded secret in source code
+           > _apiKey = "CHAVE_DEMO_NAO_USAR_a1b2c3d4e5f6"
+  [High  ] SARA-R3 (CWE-327 | A02:2021-Cryptographic Failures)  line 19:25  [syntactic]
+           Use of weak or obsolete cryptographic primitive
+           > MD5.Create()
+  [High  ] SARA-R3 (CWE-327 | A02:2021-Cryptographic Failures)  line 32:26  [syntactic]
+           Use of weak or obsolete cryptographic primitive
+           > SHA1.Create()
+
+VulnerableApi/Controllers/UsersController.cs
+  [High  ] SARA-R2 (CWE-798 | API8:2023-Security Misconfiguration)  line 12:26  [syntactic]
+           Hardcoded secret in source code
+           > ConnectionString = "Server=db;Database=app;User Id=sa;Password=P@ssw0rd!Prod;"
+  [High  ] SARA-R1 (CWE-89 | A03:2021-Injection)  line 21:23  [syntactic]
+           SQL injection via string concatenation/interpolation
+           > new SqlCommand("SELECT * FROM Users WHERE Name = '" + name + "'", connection)
+  [High  ] SARA-R1 (CWE-89 | A03:2021-Injection)  line 38:23  [syntactic]
+           SQL injection via string concatenation/interpolation
+           > new SqlCommand($"SELECT Id, Name FROM Users WHERE Name LIKE '%{term}%'", connection)
+  [Medium] SARA-R5 (CWE-20 | API3:2023-Input Validation)  line 47:5  [syntactic]
+           Action accepts a model without automatic validation
+           > [HttpPost] public IActionResult Create(CreateUserRequest request) { // Uses request.Email / request.
+
+VulnerableApi/Program.cs
+  [Medium] SARA-R4 (CWE-16 | API8:2023-Security Misconfiguration)  line 15:9  [syntactic]
+           Insecure ASP.NET configuration
+           > policy.AllowAnyOrigin()
+  [Medium] SARA-R4 (CWE-16 | API8:2023-Security Misconfiguration)  line 21:1  [syntactic]
+           Insecure ASP.NET configuration
+           > app.UseDeveloperExceptionPage()
+  [Medium] SARA-R4 (CWE-16 | API8:2023-Security Misconfiguration)  line 27:1  [syntactic]
+           Insecure ASP.NET configuration
+           > app.UseRouting()
+
+VulnerableApi/Services/LegacyCryptoService.cs
+  [High  ] SARA-R3 (CWE-327 | A02:2021-Cryptographic Failures)  line 18:25  [syntactic]
+           Use of weak or obsolete cryptographic primitive
+           > DES.Create()
+  [High  ] SARA-R3 (CWE-327 | A02:2021-Cryptographic Failures)  line 19:20  [syntactic]
+           Use of weak or obsolete cryptographic primitive
+           > CipherMode.ECB
+  [High  ] SARA-R3 (CWE-327 | A02:2021-Cryptographic Failures)  line 30:25  [syntactic]
+           Use of weak or obsolete cryptographic primitive
+           > new MD5CryptoServiceProvider()
+
+VulnerableApi/Services/PaymentGatewayClient.cs
+  [High  ] SARA-R2 (CWE-798 | API8:2023-Security Misconfiguration)  line 11:26  [syntactic]
+           Hardcoded secret in source code
+           > GatewayApiKey = "CHAVE_DEMO_GATEWAY_NAO_USAR_g7h8i9"
+  [High  ] SARA-R6 (CWE-295 | A02:2021-Cryptographic Failures)  line 18:9  [syntactic]
+           TLS certificate validation disabled
+           > handler.ServerCertificateCustomValidationCallback = (message, cert, chain, errors) => true

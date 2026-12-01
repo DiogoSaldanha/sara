@@ -1,0 +1,11 @@
+{
+  "VulnerableApi/Program.cs": ["SARA-R4"],
+  "VulnerableApi/Controllers/UsersController.cs": ["SARA-R1", "SARA-R2", "SARA-R5"],
+  "VulnerableApi/Controllers/AuthController.cs": ["SARA-R2", "SARA-R3"],
+  "VulnerableApi/Services/LegacyCryptoService.cs": ["SARA-R3"],
+  "VulnerableApi/Services/PaymentGatewayClient.cs": ["SARA-R2", "SARA-R6"],
+  "VulnerableApi/Models/CreateUserRequest.cs": [],
+  "SafeApi/Program.cs": [],
+  "SafeApi/Controllers/UsersController.cs": [],
+  "SafeApi/Services/CryptoService.cs": []
+}

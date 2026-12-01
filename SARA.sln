@@ -1,0 +1,60 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Sara", "src\Sara\Sara.csproj", "{B7619C31-A1CE-4C3F-AA77-0FEAFE4F345C}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "samples", "samples", "{7CA34E6B-8362-4D2F-BB77-1C9B88D2900A}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "VulnerableApi", "VulnerableApi", "{A6B466CB-BF63-4E12-883E-A9591A1CF821}"
+	ProjectSection(SolutionItems) = preProject
+		samples\VulnerableApi\Controllers\AuthController.cs = samples\VulnerableApi\Controllers\AuthController.cs
+		samples\VulnerableApi\Models\CreateUserRequest.cs = samples\VulnerableApi\Models\CreateUserRequest.cs
+		samples\VulnerableApi\Services\LegacyCryptoService.cs = samples\VulnerableApi\Services\LegacyCryptoService.cs
+		samples\VulnerableApi\Services\PaymentGatewayClient.cs = samples\VulnerableApi\Services\PaymentGatewayClient.cs
+		samples\VulnerableApi\Program.cs = samples\VulnerableApi\Program.cs
+		samples\VulnerableApi\Controllers\UsersController.cs = samples\VulnerableApi\Controllers\UsersController.cs
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "SafeApi", "SafeApi", "{ECB2C03B-A319-4330-B45B-B18CCE484CE2}"
+	ProjectSection(SolutionItems) = preProject
+		samples\SafeApi\Services\CryptoService.cs = samples\SafeApi\Services\CryptoService.cs
+		samples\SafeApi\Program.cs = samples\SafeApi\Program.cs
+		samples\SafeApi\Controllers\UsersController.cs = samples\SafeApi\Controllers\UsersController.cs
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "harness", "harness", "{57F0598C-E856-4E3B-A890-53C1AA75A9EE}"
+	ProjectSection(SolutionItems) = preProject
+		harness\ground_truth.json = harness\ground_truth.json
+		harness\sara_harness.py = harness\sara_harness.py
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "results", "results", "{CE250607-A2E7-45E3-BD69-373F5574D2ED}"
+	ProjectSection(SolutionItems) = preProject
+		results\findings-report.txt = results\findings-report.txt
+		results\harness-results.json = results\harness-results.json
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B7619C31-A1CE-4C3F-AA77-0FEAFE4F345C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B7619C31-A1CE-4C3F-AA77-0FEAFE4F345C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B7619C31-A1CE-4C3F-AA77-0FEAFE4F345C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B7619C31-A1CE-4C3F-AA77-0FEAFE4F345C}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{A6B466CB-BF63-4E12-883E-A9591A1CF821} = {7CA34E6B-8362-4D2F-BB77-1C9B88D2900A}
+		{ECB2C03B-A319-4330-B45B-B18CCE484CE2} = {7CA34E6B-8362-4D2F-BB77-1C9B88D2900A}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {2A8E79E4-4521-4B23-AF20-2627D9B3AEEB}
+	EndGlobalSection
+EndGlobal
